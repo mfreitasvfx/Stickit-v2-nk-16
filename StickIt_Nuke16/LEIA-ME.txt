@@ -1,0 +1,35 @@
+StickIt (Hagbarth Tools) — versão corrigida para Nuke 16 (Python 3)
+===================================================================
+
+O plugin original foi escrito para Nuke com Python 2. O Nuke 16 usa
+Python 3, por isso nada rodava. Foram corrigidos os seguintes pontos:
+
+stickit.py
+  - "print x"            -> "print(x)"            (print virou função)
+  - "string.split(a,b)"  -> "a.split(b)"          (módulo string perdeu split)
+  - "time.clock()"       -> "time.perf_counter()" (removido no Python 3.8+)
+  - removido "import string" (não é mais usado)
+
+h_stickit.gizmo
+  - reload(stickit)      -> importlib.reload(stickit)   (reload deixou de ser
+                            builtin no Python 3) — nos 4 botões
+  - caminho de imagem fixo "/Users/madshagbarth/.nuke/.../h_stickitUI.png"
+    -> "h_stickitUI.png" (nome simples, resolvido pelo plugin path) — assim
+    o cabeçalho da UI aparece em qualquer máquina, não só na do criador.
+
+INSTALAÇÃO
+----------
+1. Copie a pasta "hagbarth" para dentro da sua pasta .nuke
+   (ex.: ~/.nuke/hagbarth  no Mac/Linux  ou  C:\Users\voce\.nuke\hagbarth)
+2. Adicione o conteúdo de init.py e menu.py (incluídos aqui) aos seus
+   arquivos init.py e menu.py dentro de .nuke.
+3. Reinicie o Nuke. O menu "Hagbarth Tools" > "StickIt" aparecerá na toolbar.
+
+OBSERVAÇÃO / TESTAR
+-------------------
+O gizmo usa nós Shuffle / ShuffleCopy (antigos) e um CameraTracker com dados
+de track embutidos, salvos no formato do Nuke 10.5. O Nuke 16 ainda carrega
+esses nós por compatibilidade. O único ponto que só dá para confirmar rodando
+no Nuke 16 é se o formato interno do "serializeKnob" do CameraTracker continua
+igual (o stickit.py lê esse texto para extrair os tracks). Se o Solve não gerar
+keyframes, é aí que se deve olhar primeiro.
